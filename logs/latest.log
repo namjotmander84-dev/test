@@ -1,0 +1,802 @@
+[12:07:35] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.3; Termux null) on Linux 4.14.186-perf-gf8d872e9279c (aarch64)
+[12:07:35] [ServerMain/INFO]: [bootstrap] Loading Paper 26.1.2-53-main@39a1aa5 (2026-05-01T07:50:35Z) for Minecraft 26.1.2
+[12:07:35] [ServerMain/WARN]: [oshi.software.os.linux.LinuxOperatingSystem] Did not find udev library in operating system. Some features may not work.
+[12:07:35] [ServerMain/ERROR]: [oshi.software.os.linux.LinuxOperatingSystem] Did not JNA classes. Investigate incompatible version or missing native dll.
+[12:07:35] [ServerMain/WARN]: Failed retrieving info for group processor
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.NativeLong.<clinit>(NativeLong.java:35) ~[jna-5.18.1.jar:5.18.1 (b0)]
+	at oshi.util.FileUtil.readNativeLongFromBuffer(FileUtil.java:253) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.driver.linux.proc.Auxv.queryAuxv(Auxv.java:48) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.linux.LinuxOperatingSystem.<clinit>(LinuxOperatingSystem.java:131) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxCentralProcessor.initProcessorCounts(LinuxCentralProcessor.java:174) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.common.AbstractCentralProcessor.<init>(AbstractCentralProcessor.java:68) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxCentralProcessor.<init>(LinuxCentralProcessor.java:59) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxHardwareAbstractionLayer.createProcessor(LinuxHardwareAbstractionLayer.java:43) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.util.Memoizer$1.get(Memoizer.java:65) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.common.AbstractHardwareAbstractionLayer.getProcessor(AbstractHardwareAbstractionLayer.java:48) ~[oshi-core-6.9.0.jar:6.9.0]
+	at net.minecraft.SystemReport.lambda$putHardware$0(SystemReport.java:101) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.putHardware(SystemReport.java:101) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.lambda$new$4(SystemReport.java:64) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.<init>(SystemReport.java:64) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.CrashReport.<init>(CrashReport.java:32) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.CrashReport.preload(CrashReport.java:222) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.Main.main(Main.java:102) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: /data/data/com.termux/files/home/.cache/JNA/temp/jna10789514440881579607.tmp: dlopen failed: library "libc.so.6" not found: needed by /data/data/com.termux/files/home/.cache/JNA/temp/jna10789514440881579607.tmp in namespace (default) [in thread "ServerMain"]
+	at java.base/jdk.internal.loader.NativeLibraries.load(Native Method) ~[?:?]
+	at java.base/jdk.internal.loader.NativeLibraries$NativeLibraryImpl.open(NativeLibraries.java:321) ~[?:?]
+	at java.base/jdk.internal.loader.NativeLibraries.loadLibrary(NativeLibraries.java:187) ~[?:?]
+	at java.base/jdk.internal.loader.NativeLibraries.loadLibrary(NativeLibraries.java:129) ~[?:?]
+	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2245) ~[?:?]
+	at java.base/java.lang.Runtime.load0(Runtime.java:767) ~[?:?]
+	at java.base/java.lang.System.load(System.java:1647) ~[?:?]
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Native.java:1041) ~[jna-5.18.1.jar:5.18.1 (b0)]
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Native.java:1011) ~[jna-5.18.1.jar:5.18.1 (b0)]
+	at com.sun.jna.Native.<clinit>(Native.java:221) ~[jna-5.18.1.jar:5.18.1 (b0)]
+	at com.sun.jna.platform.linux.Udev.<clinit>(Udev.java:37) ~[jna-platform-5.17.0.jar:5.17.0 (b0)]
+	at oshi.software.os.linux.LinuxOperatingSystem.<clinit>(LinuxOperatingSystem.java:93) ~[oshi-core-6.9.0.jar:6.9.0]
+	... 19 more
+[12:07:35] [ServerMain/WARN]: Failed retrieving info for group memory
+java.lang.NoClassDefFoundError: Could not initialize class oshi.software.os.linux.LinuxOperatingSystem
+	at oshi.hardware.platform.linux.LinuxGlobalMemory.<clinit>(LinuxGlobalMemory.java:28) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxHardwareAbstractionLayer.createMemory(LinuxHardwareAbstractionLayer.java:38) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.util.Memoizer$1.get(Memoizer.java:65) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.common.AbstractHardwareAbstractionLayer.getMemory(AbstractHardwareAbstractionLayer.java:60) ~[oshi-core-6.9.0.jar:6.9.0]
+	at net.minecraft.SystemReport.lambda$putHardware$2(SystemReport.java:103) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.putHardware(SystemReport.java:103) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.lambda$new$4(SystemReport.java:64) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.<init>(SystemReport.java:64) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.CrashReport.<init>(CrashReport.java:32) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.CrashReport.preload(CrashReport.java:222) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.Main.main(Main.java:102) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native [in thread "ServerMain"]
+	at com.sun.jna.NativeLong.<clinit>(NativeLong.java:35) ~[jna-5.18.1.jar:5.18.1 (b0)]
+	at oshi.util.FileUtil.readNativeLongFromBuffer(FileUtil.java:253) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.driver.linux.proc.Auxv.queryAuxv(Auxv.java:48) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.software.os.linux.LinuxOperatingSystem.<clinit>(LinuxOperatingSystem.java:131) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxCentralProcessor.initProcessorCounts(LinuxCentralProcessor.java:174) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.common.AbstractCentralProcessor.<init>(AbstractCentralProcessor.java:68) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxCentralProcessor.<init>(LinuxCentralProcessor.java:59) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.platform.linux.LinuxHardwareAbstractionLayer.createProcessor(LinuxHardwareAbstractionLayer.java:43) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.util.Memoizer$1.get(Memoizer.java:65) ~[oshi-core-6.9.0.jar:6.9.0]
+	at oshi.hardware.common.AbstractHardwareAbstractionLayer.getProcessor(AbstractHardwareAbstractionLayer.java:48) ~[oshi-core-6.9.0.jar:6.9.0]
+	at net.minecraft.SystemReport.lambda$putHardware$0(SystemReport.java:101) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.ignoreErrors(SystemReport.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.SystemReport.putHardware(SystemReport.java:101) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	... 10 more
+[12:07:35] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[12:07:36] [ServerMain/INFO]: [PluginInitializerManager] Initialized 11 plugins
+[12:07:36] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (11):
+ - ClearLag (1.7.6.1), Essentials (2.22.0-dev+104-87bde72), EssentialsSpawn (2.22.0-dev+104-87bde72), Geyser-Spigot (2.9.5-SNAPSHOT), GrimAC (2.3.74-fd9e0f8), LuckPerms (5.5.42), Multiverse-Core (5.6.1), ViaBackwards (5.9.0), ViaVersion (5.9.0), WildRTP (3.3.5), floodgate (2.2.5-SNAPSHOT (b132-5a72b6a))
+[12:07:48] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:07:48] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:111) ~[authlib-7.0.63.jar:?]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:56) ~[authlib-7.0.63.jar:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-7.0.63.jar:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-7.0.63.jar:?]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545) ~[?:?]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328) ~[?:?]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:569) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:161) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:516) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:604) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:206) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:288) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1008) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:899) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1377) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1302) ~[?:?]
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:493) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:82) ~[authlib-7.0.63.jar:?]
+	... 9 more
+[12:07:53] [ServerMain/INFO]: Loaded 1515 recipes
+[12:07:53] [ServerMain/INFO]: Loaded 1617 advancements
+[12:07:53] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[12:07:54] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1,479.0ms
+[12:07:55] [Server thread/INFO]: Starting minecraft server version 26.1.2
+[12:07:55] [Server thread/INFO]: Loading properties
+[12:07:55] [Server thread/INFO]: This server is running Paper version 26.1.2-53-main@39a1aa5 (2026-05-01T07:50:35Z) (Implementing API version 26.1.2.build.53-stable)
+[12:07:55] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[12:07:55] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[12:07:55] [Server thread/INFO]: Using 4 threads for Netty based IO
+[12:07:56] [Server thread/INFO]: [MoonriseCommon] Paper is using 2 worker threads, 1 I/O threads
+[12:07:57] [Server thread/INFO]: Default game type: SURVIVAL
+[12:07:57] [Server thread/INFO]: Generating keypair
+[12:07:57] [Server thread/INFO]: Starting Minecraft server on *:25565
+[12:07:57] [Server thread/INFO]: Paper: Using Java compression from Velocity.
+[12:07:57] [Server thread/INFO]: Paper: Using Java cipher from Velocity.
+[12:07:57] [Server thread/WARN]: [io.netty.util.internal.MacAddressUtil] Failed to find a usable hardware address from the network interfaces; using random bytes: 71:f4:bc:42:ca:88:64:3d
+[12:07:59] [Server thread/INFO]: [SpigotLibraryLoader] [ClearLag] Loading 1 libraries... please wait
+[12:07:59] [Server thread/INFO]: [SpigotLibraryLoader] [ClearLag] Loaded library /data/data/com.termux/files/home/game/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+[12:07:59] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.9.0
+[12:07:59] [Server thread/INFO]: [ViaVersion] ViaVersion 5.9.0 is now loaded. Registering protocol transformers and injecting...
+[12:08:00] [Via-Mappingloader-1/INFO]: [ViaVersion] Loading block connection mappings ...
+[12:08:01] [Via-Mappingloader-1/INFO]: [ViaVersion] Using FastUtil Long2ObjectOpenHashMap for block connections
+[12:08:01] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[12:08:01] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[12:08:02] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b132-5a72b6a)
+[12:08:04] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[12:08:04] [Server thread/INFO]: [floodgate] Took 2,405ms to boot Floodgate
+[12:08:04] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.42
+[12:08:05] [Server thread/INFO]: [LuckPerms] Loading configuration...
+[12:08:05] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.9.5-SNAPSHOT
+[12:08:06] [Server thread/INFO]: [Geyser-Spigot] Loading extensions...
+[12:08:06] [Server thread/INFO]: [Geyser-Spigot] Loaded 0 extension(s)
+[12:08:06] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.9.0
+[12:08:06] [Server thread/INFO]: [Essentials] Loading server plugin Essentials v2.22.0-dev+104-87bde72
+[12:08:06] [Server thread/INFO]: [GrimAC] Loading server plugin GrimAC v2.3.74-fd9e0f8
+[12:08:07] [Server thread/INFO]: [GrimAC] Loading PacketEvents...
+[12:08:12] [Server thread/INFO]: [EssentialsSpawn] Loading server plugin EssentialsSpawn v2.22.0-dev+104-87bde72
+[12:08:12] [Server thread/INFO]: [WildRTP] Loading server plugin WildRTP v3.3.5
+[12:08:12] [Server thread/INFO]: [ClearLag] Loading server plugin ClearLag v1.7.6.1
+[12:08:12] [Server thread/INFO]: [CoreLogging] Loading server plugin Multiverse-Core v5.6.1
+[12:08:12] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[12:08:12] [Server thread/INFO]: [LuckPerms] Enabling LuckPerms v5.5.42
+[12:08:14] [Server thread/INFO]:         __    
+[12:08:14] [Server thread/INFO]:   |    |__)   LuckPerms v5.5.42
+[12:08:14] [Server thread/INFO]:   |___ |      Running on Bukkit - Paper
+[12:08:14] [Server thread/INFO]: 
+[12:08:14] [Server thread/INFO]: [LuckPerms] Loading storage provider... [H2]
+[12:08:15] [Server thread/INFO]: [LuckPerms] Loading internal permission managers...
+[12:08:15] [Server thread/INFO]: [LuckPerms] Performing initial data load...
+[12:08:16] [Server thread/INFO]: [LuckPerms] Successfully enabled. (took 3485ms)
+[12:08:16] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:08:16] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[12:08:16] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:08:16] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:08:16] [Server thread/INFO]: Preparing level "world"
+[12:08:17] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[12:08:17] [Server thread/INFO]: Preparing spawn area: 100%
+[12:08:17] [Server thread/INFO]: Prepared spawn area in 4 ms
+[12:08:18] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[12:08:18] [Server thread/INFO]: Preparing spawn area: 100%
+[12:08:18] [Server thread/INFO]: Prepared spawn area in 2 ms
+[12:08:18] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[12:08:18] [Server thread/INFO]: Preparing spawn area: 100%
+[12:08:18] [Server thread/INFO]: Prepared spawn area in 1 ms
+[12:08:18] [Server thread/INFO]: Done preparing level "world" (1.775s)
+[12:08:18] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.9.0
+[12:08:18] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 26.1-26.1.2 (775)
+[12:08:18] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b132-5a72b6a)
+[12:08:19] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.9.5-SNAPSHOT
+[12:08:19] [Server thread/ERROR]: Error occurred while enabling Geyser-Spigot v2.9.5-SNAPSHOT (Is it up to date?)
+java.lang.ExceptionInInitializerError
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.parser.ItemStackParser.<init>(ItemStackParser.java:121) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.parser.ItemStackParser.itemStackParser(ItemStackParser.java:83) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.BukkitParsers.register(BukkitParsers.java:75) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.BukkitCommandManager.<init>(BukkitCommandManager.java:99) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.paper.LegacyPaperCommandManager.<init>(LegacyPaperCommandManager.java:92) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.GeyserSpigotPlugin.onEnable(GeyserSpigotPlugin.java:195) ~[?:?]
+	at org.bukkit.plugin.java.JavaPlugin.setEnabled(JavaPlugin.java:279) ~[paper-api-26.1.2.build.53-stable.jar:?]
+	at io.papermc.paper.plugin.manager.PaperPluginInstanceManager.enablePlugin(PaperPluginInstanceManager.java:207) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at io.papermc.paper.plugin.manager.PaperPluginManagerImpl.enablePlugin(PaperPluginManagerImpl.java:109) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at org.bukkit.plugin.SimplePluginManager.enablePlugin(SimplePluginManager.java:520) ~[paper-api-26.1.2.build.53-stable.jar:?]
+	at org.bukkit.craftbukkit.CraftServer.enablePlugin(CraftServer.java:637) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at org.bukkit.craftbukkit.CraftServer.enablePlugins(CraftServer.java:594) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.MinecraftServer.initPostWorld(MinecraftServer.java:680) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:386) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1301) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:304) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Couldn't find createItemStack method on ItemInput
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.internal.CraftBukkitReflection.firstNonNullOrThrow(CraftBukkitReflection.java:125) ~[?:?]
+	at geyser.jar//org.geysermc.geyser.platform.spigot.shaded.org.incendo.cloud.bukkit.parser.ItemStackParser$ModernParser.<clinit>(ItemStackParser.java:158) ~[?:?]
+	... 17 more
+[12:08:19] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.9.5-SNAPSHOT
+[12:08:19] [Server thread/INFO]: [Geyser-Spigot] Geyser shutdown successfully.
+[12:08:19] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.9.0
+[12:08:20] [Server thread/INFO]: [Essentials] Enabling Essentials v2.22.0-dev+104-87bde72
+[12:08:20] [Server thread/INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+[12:08:20] [Server thread/INFO]: [Essentials] No kits found to migrate.
+[12:08:20] [Server thread/INFO]: [Essentials] Starting Essentials ban format conversion
+[12:08:20] [Server thread/INFO]: [Essentials] Attempting to migrate ignore list to UUIDs
+[12:08:20] [Server thread/INFO]: [Essentials] Attempting to migrate legacy userdata keys to Configurate
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+[12:08:20] [Server thread/INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+[12:08:21] [Server thread/INFO]: [Essentials] Loaded 46312 items from items.json.
+[12:08:21] [Server thread/INFO]: [Essentials] Using locale en
+[12:08:22] [Server thread/INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+[12:08:22] [Server thread/INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+[12:08:22] [Server thread/WARN]: [Essentials] Detected supported permissions plugin LuckPerms without Vault installed.
+[12:08:22] [Server thread/WARN]: [Essentials] Features such as chat prefixes/suffixes and group-related functionality will not work until you install Vault.
+[12:08:22] [Server thread/INFO]: [Essentials] Using superperms-based permissions.
+[12:08:22] [Server thread/INFO]: [GrimAC] Enabling GrimAC v2.3.74-fd9e0f8
+[12:08:22] [Server thread/INFO]: [GrimAC] Registering packets...
+[12:08:22] [Server thread/INFO]: [GrimAC] Registering tick schedulers...
+[12:08:24] [Server thread/INFO]: Grim Version: 2.3.74-fd9e0f8
+[12:08:24] [Server thread/INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+[12:08:24] [Server thread/INFO]: [grim-datastore] [grim-datastore] no legacy v0 store detected; nothing to migrate
+[12:08:24] [Server thread/WARN]: [GrimAC] GrimAC has detected that you have installed ViaBackwards on a 1.21.2+ server.
+[12:08:24] [Server thread/WARN]: [GrimAC] This setup is currently unsupported and you will experience issues with older clients using vehicles.
+[12:08:24] [Server thread/INFO]: [GrimAC] Registering singular bukkit event... (PistonEvent)
+[12:08:24] [Server thread/INFO]: [EssentialsSpawn] Enabling EssentialsSpawn v2.22.0-dev+104-87bde72
+[12:08:24] [Server thread/INFO]: [EssentialsSpawn] Starting Metrics. Opt-out using the global bStats config.
+[12:08:24] [Server thread/INFO]: [WildRTP] Enabling WildRTP v3.3.5
+[12:08:24] [Server thread/INFO]: [WildRTP] WildRTP by Joni running version: 3.3.5
+[12:08:24] [Server thread/INFO]: [ClearLag] Enabling ClearLag v1.7.6.1
+[12:08:25] [Server thread/INFO]: [ClearLag] ClearLag configuration reloaded.
+[12:08:25] [Server thread/INFO]: [ClearLag] Loaded 0 player preferences.
+[12:08:25] [Server thread/WARN]: [ClearLag] Luckperms detected! Running in advanced permission mode.
+[12:08:25] [Server thread/INFO]: [ClearLag] Dynamic View Distance enabled.
+[12:08:25] [Server thread/INFO]: [ClearLag] Explosion optimization enabled.
+[12:08:25] [Server thread/INFO]: [ClearLag] Auto-Clear is enabled and starts every 300 seconds.
+[12:08:25] [Server thread/INFO]: [ClearLag] Mob AI Optimization is enabled.
+[12:08:25] [Server thread/INFO]: [ClearLag] Performance Warnings are enabled.
+[12:08:25] [Server thread/WARN]: [ClearLag] PlaceholderAPI not found! ClearLag placeholders will not work.
+[12:08:25] [Server thread/INFO]: [ClearLag] ClearLag has been successfully enabled!
+[12:08:25] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.6.1
+[12:08:26] [Server thread/INFO]: [Multiverse-Core] API service loaded!
+[12:08:26] [Server thread/INFO]: [Multiverse-Core] Version 5.6.1 (API v5.6) Enabled - By dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110 and Zax71
+[12:08:26] [Server thread/INFO]: [Multiverse-Core] Loving Multiverse-Core? Please consider supporting the project with a small donation: https://github.com/sponsors/Multiverse
+[12:08:27] [Server thread/INFO]: [spark] Starting background profiler...
+[12:08:27] [Server thread/WARN]: [spark] Unable to initialise the async-profiler engine: A runtime error occurred whilst loading the native library (/data/data/com.termux/files/home/game/plugins/spark/tmp/spark-e701d90c3515-libasyncProfiler.so.tmp: dlopen failed: library "libdl.so.2" not found: needed by /data/data/com.termux/files/home/game/plugins/spark/tmp/spark-e701d90c3515-libasyncProfiler.so.tmp in namespace (default))
+[12:08:27] [Server thread/WARN]: [spark] Please see here for more information: https://spark.lucko.me/docs/misc/Using-async-profiler
+[12:08:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:08:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:08:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:08:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:08:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:08:27] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:08:27] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:08:27] [Server thread/INFO]: Running delayed init tasks
+[12:08:27] [Craft Scheduler Thread - 6 - Essentials/INFO]: [Essentials] Fetching version information...
+[12:08:27] [Craft Scheduler Thread - 5 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[12:08:27] [Craft Scheduler Thread - 9 - ClearLag/ERROR]: [ClearLag] Could not check for updates!
+java.net.UnknownHostException: api.modrinth.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:569) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?]
+	at java.base/sun.security.ssl.BaseSSLSocketImpl.connect(BaseSSLSocketImpl.java:181) ~[?:?]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:166) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:516) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:604) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:206) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:288) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:963) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:899) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1377) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1302) ~[?:?]
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:493) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?]
+	at ClearLag 1.7.6.1 VER 1.18-1.21.jar//com.fernsehheft.clearlag.ClearLag$18.run(ClearLag.java:4770) ~[?:?]
+	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57) ~[paper-26.1.2.jar:26.1.2-53-39a1aa5]
+	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22) ~[paper-26.1.2.jar:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[12:08:27] [Craft Scheduler Thread - 7 - WildRTP/WARN]: [WildRTP] Failed to check for update via Modrinth: api.modrinth.com
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: java.net.UnknownHostException: webapi.essentialsx.net
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:569)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/java.net.Socket.connect(Socket.java:659)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.security.ssl.BaseSSLSocketImpl.connect(BaseSSLSocketImpl.java:181)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:166)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:516)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:604)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:206)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:288)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:963)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:899)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:141)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at EssentialsX-2.22.0-dev+104-87bde72.jar//com.earth2me.essentials.updatecheck.UpdateChecker.tryRequestWithFallback(UpdateChecker.java:159)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at EssentialsX-2.22.0-dev+104-87bde72.jar//com.earth2me.essentials.updatecheck.UpdateChecker.fetchDistance(UpdateChecker.java:192)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at EssentialsX-2.22.0-dev+104-87bde72.jar//com.earth2me.essentials.updatecheck.UpdateChecker.lambda$fetchLatestDev$0(UpdateChecker.java:80)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[12:08:27] [Craft Scheduler Thread - 4 - Essentials/WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:08:27] [Craft Scheduler Thread - 6 - Essentials/WARN]: [Essentials] Error while fetching EssentialsX version information! Build information: id:'87bde72' branch:'2.x' isDev:true.
+[12:08:27] [Server thread/WARN]: [ViaVersion] Could not check for updates, check your connection.
+[12:08:27] [Server thread/INFO]: Done (55.344s)! For help, type "help"
+[12:08:27] [Paper Async Task Handler Thread - 1/ERROR]: [PaperVersionFetcher] Error while parsing version list
+java.net.UnknownHostException: fill.papermc.io
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:569) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:161) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:516) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:604) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:206) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:288) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:963) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:899) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1377) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1302) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?]
+	at com.destroystokyo.paper.PaperVersionFetcher.fetchMinecraftVersionList(PaperVersionFetcher.java:149) ~[paper-26.1.2.jar:?]
+	at com.destroystokyo.paper.PaperVersionFetcher.getUpdateStatusStartupMessage(PaperVersionFetcher.java:74) ~[paper-26.1.2.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1825) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[12:08:27] [Paper Async Task Handler Thread - 1/ERROR]: [PaperVersionFetcher] Error while parsing version
+java.net.UnknownHostException: fill.papermc.io
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:569) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:161) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:516) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:604) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:206) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:288) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:963) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:899) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1377) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1302) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?]
+	at com.destroystokyo.paper.PaperVersionFetcher.fetchDistanceFromSiteApi(PaperVersionFetcher.java:203) ~[paper-26.1.2.jar:?]
+	at com.destroystokyo.paper.PaperVersionFetcher.getUpdateStatusStartupMessage(PaperVersionFetcher.java:76) ~[paper-26.1.2.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1825) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[12:08:27] [Paper Async Task Handler Thread - 1/ERROR]: *** Error obtaining version information! Cannot fetch version info ***
+[12:08:27] [Craft Scheduler Thread - 8 - GrimAC/INFO]: Failed to check latest version.
+[12:08:27] [Craft Scheduler Thread - 8 - GrimAC/ERROR]: [GrimAC] Failed to check latest GrimAC version.: java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:923)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at grimac-bukkit-2.3.74-fd9e0f8.jar//ac.grim.grimac.command.commands.GrimVersion.checkForUpdates(GrimVersion.java:69)
+	at grimac-bukkit-2.3.74-fd9e0f8.jar//ac.grim.grimac.command.commands.GrimVersion.lambda$checkForUpdatesAsync$0(GrimVersion.java:53)
+	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1070)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:223)
+	at java.net.http/jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:57)
+	at java.net.http/jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:537)
+	at java.net.http/jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:140)
+	at java.net.http/jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:108)
+	at java.net.http/jdk.internal.net.http.Exchange.establishExchange(Exchange.java:367)
+	at java.net.http/jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:573)
+	at java.net.http/jdk.internal.net.http.Exchange.responseAsync(Exchange.java:396)
+	at java.net.http/jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:438)
+	at java.net.http/jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$2(MultiExchange.java:482)
+	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:955)
+	at java.base/java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:971)
+	at java.base/java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2399)
+	at java.net.http/jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:472)
+	at java.net.http/jdk.internal.net.http.MultiExchange.lambda$responseAsync0$0(MultiExchange.java:358)
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1171)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:531)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1794)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:168)
+	at java.base/java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2761)
+	at java.net.http/jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:311)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:1015)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:901)
+	... 9 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at java.base/sun.nio.ch.Net.checkAddress(Net.java:144)
+	at java.base/sun.nio.ch.Net.checkAddress(Net.java:152)
+	at java.base/sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:918)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:936)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:211)
+	... 31 more
+
+[12:08:31] [Server thread/INFO]: --------- Help: Index ---------------------------------
+[12:08:31] [Server thread/INFO]: Use /help [n] to get page n of help.
+[12:08:31] [Server thread/INFO]: Aliases: Lists command aliases
+[12:08:31] [Server thread/INFO]: Bukkit: All commands for Bukkit
+[12:08:31] [Server thread/INFO]: ClearLag: All commands for ClearLag
+[12:08:31] [Server thread/INFO]: Essentials: All commands for Essentials
+[12:08:31] [Server thread/INFO]: EssentialsSpawn: All commands for EssentialsSpawn
+[12:08:31] [Server thread/INFO]: floodgate: All commands for floodgate
+[12:08:31] [Server thread/INFO]: GrimAC: All commands for GrimAC
+[12:08:31] [Server thread/INFO]: LuckPerms: All commands for LuckPerms
+[12:08:31] [Server thread/INFO]: Minecraft: All commands for Minecraft
+[12:08:31] [Server thread/INFO]: Multiverse-Core: All commands for Multiverse-Core
+[12:08:31] [Server thread/INFO]: Paper: All commands for Paper
+[12:08:31] [Server thread/INFO]: ViaVersion: All commands for ViaVersion
+[12:08:31] [Server thread/INFO]: WildRTP: All commands for WildRTP
+[12:08:31] [Server thread/INFO]: /advancement: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /afk: Marks you as away-from-keyboard.
+[12:08:31] [Server thread/INFO]: /antioch: A little surprise for operators.
+[12:08:31] [Server thread/INFO]: /anvil: Opens up an anvil.
+[12:08:31] [Server thread/INFO]: /attribute: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /back: Teleports you to your location prior to tp/spawn/warp.
+[12:08:31] [Server thread/INFO]: /backup: Runs the backup if configured.
+[12:08:31] [Server thread/INFO]: /balance: States the current balance of a player.
+[12:08:31] [Server thread/INFO]: /balancetop: Gets the top balance values.
+[12:08:31] [Server thread/INFO]: /ban: Bans a player.
+[12:08:31] [Server thread/INFO]: /ban-ip: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /banip: Bans an IP address.
+[12:08:31] [Server thread/INFO]: /banlist: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /beezooka: Throw an exploding bee at your opponent.
+[12:08:31] [Server thread/INFO]: /bigtree: Spawn a big tree where you are looking.
+[12:08:31] [Server thread/INFO]: /book: Allows reopening and editing of sealed books.
+[12:08:31] [Server thread/INFO]: /bossbar: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /bottom: Teleport to the lowest block at your current position.
+[12:08:31] [Server thread/INFO]: /break: Breaks the block you are looking at.
+[12:08:31] [Server thread/INFO]: /broadcast: Broadcasts a message to the entire server.
+[12:08:31] [Server thread/INFO]: /broadcastworld: Broadcasts a message to a world.
+[12:08:31] [Server thread/INFO]: /bukkit:about: Gets the version of this server including any plugins in use
+[12:08:31] [Server thread/INFO]: /bukkit:help: Shows the help menu
+[12:08:31] [Server thread/INFO]: /bukkit:pl: Gets a list of plugins running on the server
+[12:08:31] [Server thread/INFO]: /bukkit:plugins: Gets a list of plugins running on the server
+[12:08:31] [Server thread/INFO]: /bukkit:ver: Gets the version of this server including any plugins in use
+[12:08:31] [Server thread/INFO]: /bukkit:version: Gets the version of this server including any plugins in use
+[12:08:31] [Server thread/INFO]: /burn: Set a player on fire.
+[12:08:31] [Server thread/INFO]: /cartographytable: Opens up a cartography table.
+[12:08:31] [Server thread/INFO]: /clearinventory: Clear all items in your inventory.
+[12:08:31] [Server thread/INFO]: /clearinventoryconfirmtoggle: Toggles whether you are prompted to confirm inventory clears.
+[12:08:31] [Server thread/INFO]: /clearlag: Main command for ClearLag plugin.
+[12:08:31] [Server thread/INFO]: /clone: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /compass: Describes your current bearing.
+[12:08:31] [Server thread/INFO]: /condense: Condenses items into a more compact blocks.
+[12:08:31] [Server thread/INFO]: /createkit: Create a kit in game!
+[12:08:31] [Server thread/INFO]: /customrtp: Custom Random Teleport
+[12:08:31] [Server thread/INFO]: /customtext: Allows you to create custom text commands.
+[12:08:31] [Server thread/INFO]: /damage: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /data: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /datapack: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /debug: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /defaultgamemode: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /delhome: Removes a home.
+[12:08:31] [Server thread/INFO]: /deljail: Removes a jail.
+[12:08:31] [Server thread/INFO]: /delkit: Deletes the specified kit.
+[12:08:31] [Server thread/INFO]: /delwarp: Deletes the specified warp.
+[12:08:31] [Server thread/INFO]: /deop: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /depth: States current depth, relative to sea level.
+[12:08:31] [Server thread/INFO]: /dialog: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /difficulty: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /disposal: Opens a portable disposal menu.
+[12:08:31] [Server thread/INFO]: /eco: Manages the server economy.
+[12:08:31] [Server thread/INFO]: /editsign: Edits a sign in the world.
+[12:08:31] [Server thread/INFO]: /effect: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /enchant: Enchants the item the user is holding.
+[12:08:31] [Server thread/INFO]: /enderchest: Lets you see inside an enderchest.
+[12:08:31] [Server thread/INFO]: /essentials: Reloads essentials.
+[12:08:31] [Server thread/INFO]: /execute: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /exp: Give, set, reset, or look at a players experience.
+[12:08:31] [Server thread/INFO]: /experience: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /ext: Extinguish players.
+[12:08:31] [Server thread/INFO]: /feed: Satisfy the hunger.
+[12:08:31] [Server thread/INFO]: /fetchprofile: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /fill: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /fillbiome: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /fireball: Throw a fireball or other assorted projectiles.
+[12:08:31] [Server thread/INFO]: /firework: Allows you to modify a stack of fireworks.
+[12:08:31] [Server thread/INFO]: /floodgate: A set of Floodgate related actions in one command
+[12:08:31] [Server thread/INFO]: /fly: Take off, and soar!
+[12:08:31] [Server thread/INFO]: /forceload: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /function: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /fwhitelist: Easy way to whitelist Bedrock players
+[12:08:31] [Server thread/INFO]: /gamemode: Change player gamemode.
+[12:08:31] [Server thread/INFO]: /gamerule: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /gc: Reports memory, uptime and tick info.
+[12:08:31] [Server thread/INFO]: /getpos: Get your current coordinates or those of a player.
+[12:08:31] [Server thread/INFO]: /give: Give a player an item.
+[12:08:31] [Server thread/INFO]: /gl: 
+[12:08:31] [Server thread/INFO]: /god: Enables your godly powers.
+[12:08:31] [Server thread/INFO]: /grim: 
+[12:08:31] [Server thread/INFO]: /grimac: 
+[12:08:31] [Server thread/INFO]: /grimac:gl: 
+[12:08:31] [Server thread/INFO]: /grimac:grim: 
+[12:08:31] [Server thread/INFO]: /grimac:grimac: 
+[12:08:31] [Server thread/INFO]: /grindstone: Opens up a grindstone.
+[12:08:31] [Server thread/INFO]: /hat: Get some cool new headgear.
+[12:08:31] [Server thread/INFO]: /heal: Heals you or the given player.
+[12:08:31] [Server thread/INFO]: /help: Views a list of available commands.
+[12:08:31] [Server thread/INFO]: /helpop: Message online admins.
+[12:08:31] [Server thread/INFO]: /home: Teleport to your home.
+[12:08:31] [Server thread/INFO]: /ice: Cools a player off.
+[12:08:31] [Server thread/INFO]: /ignore: Ignore or unignore other players.
+[12:08:31] [Server thread/INFO]: /info: Shows information set by the server owner.
+[12:08:31] [Server thread/INFO]: /invsee: See the inventory of other players.
+[12:08:31] [Server thread/INFO]: /item: Spawn an item.
+[12:08:31] [Server thread/INFO]: /itemdb: Searches for an item.
+[12:08:31] [Server thread/INFO]: /itemlore: Edit the lore of an item.
+[12:08:31] [Server thread/INFO]: /itemname: Names an item.
+[12:08:31] [Server thread/INFO]: /jails: List all jails.
+[12:08:31] [Server thread/INFO]: /jfr: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /jump: Jumps to the nearest block in the line of sight.
+[12:08:31] [Server thread/INFO]: /kick: Kicks a specified player with a reason.
+[12:08:31] [Server thread/INFO]: /kickall: Kicks all players off the server except the issuer.
+[12:08:31] [Server thread/INFO]: /kill: Kills specified player.
+[12:08:31] [Server thread/INFO]: /kit: Obtains the specified kit or views all available kits.
+[12:08:31] [Server thread/INFO]: /kitreset: Resets the cooldown on the specified kit.
+[12:08:31] [Server thread/INFO]: /kittycannon: Throw an exploding kitten at your opponent.
+[12:08:31] [Server thread/INFO]: /lightning: The power of Thor. Strike at cursor or player.
+[12:08:31] [Server thread/INFO]: /linkaccount: Link your Java account with your Bedrock account
+[12:08:31] [Server thread/INFO]: /list: List all online players.
+[12:08:31] [Server thread/INFO]: /locate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /loom: Opens up a loom.
+[12:08:31] [Server thread/INFO]: /loot: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /luckperms: Manage permissions
+[12:08:31] [Server thread/INFO]: /mail: Manages inter-player, intra-server mail.
+[12:08:31] [Server thread/INFO]: /me: Describes an action in the context of the player.
+[12:08:31] [Server thread/INFO]: /minecraft:advancement: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:attribute: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:ban: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:ban-ip: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:banlist: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:bossbar: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:clear: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:clone: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:damage: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:data: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:datapack: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:debug: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:defaultgamemode: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:deop: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:dialog: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:difficulty: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:effect: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:enchant: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:execute: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:experience: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:fetchprofile: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:fill: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:fillbiome: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:forceload: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:function: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:gamemode: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:gamerule: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:give: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:help: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:item: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:jfr: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:kick: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:kill: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:list: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:locate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:loot: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:me: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:msg: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:op: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:pardon: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:pardon-ip: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:particle: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:perf: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:place: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:playsound: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:random: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:recipe: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:reload: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:return: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:ride: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:rotate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:save-all: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:save-off: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:save-on: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:say: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:schedule: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:scoreboard: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:seed: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:setblock: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:setidletimeout: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:setworldspawn: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:spawnpoint: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:spectate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:spreadplayers: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:stop: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:stopsound: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:stopwatch: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:summon: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:swing: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tag: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:team: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:teammsg: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:teleport: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tell: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tellraw: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:test: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tick: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:time: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:title: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tm: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:tp: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:transfer: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:trigger: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:version: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:w: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:waypoint: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:weather: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:whitelist: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:worldborder: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /minecraft:xp: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /more: Fills the item stack in hand to specified amount, or to maximum size if none is specified.
+[12:08:31] [Server thread/INFO]: /motd: Views the Message Of The Day.
+[12:08:31] [Server thread/INFO]: /msg: Sends a private message to the specified player.
+[12:08:31] [Server thread/INFO]: /msgtoggle: Blocks receiving all private messages.
+[12:08:31] [Server thread/INFO]: /mspt: View server tick times
+[12:08:31] [Server thread/INFO]: /mute: Mutes or unmutes a player.
+[12:08:31] [Server thread/INFO]: /mv: 
+[12:08:31] [Server thread/INFO]: /mvsetspawn: Sets the spawn location of the specified world
+[12:08:31] [Server thread/INFO]: /mvspawn: Teleports the specified player to the spawn of the world they are in
+[12:08:31] [Server thread/INFO]: /mvtp: Allows you to teleport to a location on your server!
+[12:08:31] [Server thread/INFO]: /near: Lists the players near by or around a player.
+[12:08:31] [Server thread/INFO]: /nick: Change your nickname or that of another player.
+[12:08:31] [Server thread/INFO]: /nuke: May death rain upon them.
+[12:08:31] [Server thread/INFO]: /op: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /paper: Paper related commands
+[12:08:31] [Server thread/INFO]: /paper:spark: 
+[12:08:31] [Server thread/INFO]: /pardon-ip: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /particle: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /pay: Pays another player from your balance.
+[12:08:31] [Server thread/INFO]: /payconfirmtoggle: Toggles whether you are prompted to confirm payments.
+[12:08:31] [Server thread/INFO]: /paytoggle: Toggles whether you are accepting payments.
+[12:08:31] [Server thread/INFO]: /perf: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /ping: Pong!
+[12:08:31] [Server thread/INFO]: /pl: Gets a list of plugins running on the server
+[12:08:31] [Server thread/INFO]: /place: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /playsound: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /playtime: Shows a player's time played in game
+[12:08:31] [Server thread/INFO]: /plugins: Gets a list of plugins running on the server
+[12:08:31] [Server thread/INFO]: /potion: Adds custom potion effects to a potion.
+[12:08:31] [Server thread/INFO]: /powertool: Assigns a command to the item in hand.
+[12:08:31] [Server thread/INFO]: /powertoollist: Lists all current powertools.
+[12:08:31] [Server thread/INFO]: /powertooltoggle: Enables or disables all current powertools.
+[12:08:31] [Server thread/INFO]: /ptime: Adjust player's client time. Add @ prefix to fix.
+[12:08:31] [Server thread/INFO]: /pweather: Adjust a player's weather
+[12:08:31] [Server thread/INFO]: /r: Quickly reply to the last player to message you.
+[12:08:31] [Server thread/INFO]: /random: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /realname: Displays the username of a user based on nick.
+[12:08:31] [Server thread/INFO]: /recipe: Displays how to craft items.
+[12:08:31] [Server thread/INFO]: /reload: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /remove: Removes entities in your world.
+[12:08:31] [Server thread/INFO]: /renamehome: Renames a home.
+[12:08:31] [Server thread/INFO]: /repair: Repairs the durability of one or all items.
+[12:08:31] [Server thread/INFO]: /rest: Rests you or the given player.
+[12:08:31] [Server thread/INFO]: /restart: Restarts the server
+[12:08:31] [Server thread/INFO]: /ride: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /rotate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /rtoggle: Change whether the recipient of the reply is last recipient or last sender
+[12:08:31] [Server thread/INFO]: /rules: Views the server rules.
+[12:08:31] [Server thread/INFO]: /save-all: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /save-off: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /save-on: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /say: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /schedule: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /scoreboard: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /seed: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /seen: Shows the last logout time of a player.
+[12:08:31] [Server thread/INFO]: /sell: Sells the item currently in your hand.
+[12:08:31] [Server thread/INFO]: /setblock: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /sethome: Set your home to your current location.
+[12:08:31] [Server thread/INFO]: /setidletimeout: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /setjail: Creates a jail where you specified named [jailname].
+[12:08:31] [Server thread/INFO]: /setspawn: Sets the spawn point to your current position.
+[12:08:31] [Server thread/INFO]: /settpr: Set the random teleport location and parameters.
+[12:08:31] [Server thread/INFO]: /setwarp: Creates a new warp.
+[12:08:31] [Server thread/INFO]: /setworldspawn: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /setworth: Set the sell value of an item.
+[12:08:31] [Server thread/INFO]: /showkit: Show contents of a kit.
+[12:08:31] [Server thread/INFO]: /skull: Set the owner of a player skull
+[12:08:31] [Server thread/INFO]: /smithingtable: Opens up a smithing table.
+[12:08:31] [Server thread/INFO]: /socialspy: Toggles if you can see msg/mail commands in chat.
+[12:08:31] [Server thread/INFO]: /spark: 
+[12:08:31] [Server thread/INFO]: /spawn: Teleports to the spawn point.
+[12:08:31] [Server thread/INFO]: /spawner: Change the mob type of a spawner.
+[12:08:31] [Server thread/INFO]: /spawnmob: Spawns a mob.
+[12:08:31] [Server thread/INFO]: /spawnpoint: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /spectate: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /speed: Change your speed limits.
+[12:08:31] [Server thread/INFO]: /spigot: Spigot related commands
+[12:08:31] [Server thread/INFO]: /spreadplayers: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /stonecutter: Opens up a stonecutter.
+[12:08:31] [Server thread/INFO]: /stop: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /stopsound: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /stopwatch: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /sudo: Make another user perform a command.
+[12:08:31] [Server thread/INFO]: /suicide: Causes you to perish.
+[12:08:31] [Server thread/INFO]: /summon: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /swing: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /tag: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /team: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /teammsg: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /tellraw: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /tempban: Temporary ban a user.
+[12:08:31] [Server thread/INFO]: /tempbanip: Temporarily ban an IP Address.
+[12:08:31] [Server thread/INFO]: /test: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /thunder: Enable/disable thunder.
+[12:08:31] [Server thread/INFO]: /tick: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /time: Display/Change the world time. Defaults to current world.
+[12:08:31] [Server thread/INFO]: /timings: Manages Spigot Timings data to see performance of the server.
+[12:08:31] [Server thread/INFO]: /title: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /tm: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /togglejail: Jails/Unjails a player, TPs them to the jail specified.
+[12:08:31] [Server thread/INFO]: /top: Teleport to the highest block at your current position.
+[12:08:31] [Server thread/INFO]: /tp: Teleport to a player.
+[12:08:31] [Server thread/INFO]: /tpa: Request to teleport to the specified player.
+[12:08:31] [Server thread/INFO]: /tpaall: Requests all players online to teleport to you.
+[12:08:31] [Server thread/INFO]: /tpacancel: Cancel all outstanding teleport requests. Specify [player] to cancel requests with them.
+[12:08:31] [Server thread/INFO]: /tpaccept: Accepts teleport requests.
+[12:08:31] [Server thread/INFO]: /tpahere: Request that the specified player teleport to you.
+[12:08:31] [Server thread/INFO]: /tpall: Teleport all online players to another player.
+[12:08:31] [Server thread/INFO]: /tpauto: Automatically accept teleportation requests.
+[12:08:31] [Server thread/INFO]: /tpdeny: Rejects teleport requests.
+[12:08:31] [Server thread/INFO]: /tphere: Teleport a player to you.
+[12:08:31] [Server thread/INFO]: /tpo: Teleport override for tptoggle.
+[12:08:31] [Server thread/INFO]: /tpoffline: Teleport to a player's last known logout location
+[12:08:31] [Server thread/INFO]: /tpohere: Teleport here override for tptoggle.
+[12:08:31] [Server thread/INFO]: /tppos: Teleport to coordinates.
+[12:08:31] [Server thread/INFO]: /tpr: Teleport randomly.
+[12:08:31] [Server thread/INFO]: /tps: Gets the current ticks per second for the server
+[12:08:31] [Server thread/INFO]: /tptoggle: Blocks all forms of teleportation.
+[12:08:31] [Server thread/INFO]: /transfer: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /tree: Spawn a tree where you are looking.
+[12:08:31] [Server thread/INFO]: /trigger: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /unban: Unbans the specified player.
+[12:08:31] [Server thread/INFO]: /unbanip: Unbans the specified IP address.
+[12:08:31] [Server thread/INFO]: /unlimited: Allows the unlimited placing of items.
+[12:08:31] [Server thread/INFO]: /unlinkaccount: Unlink your Java account from your Bedrock account
+[12:08:31] [Server thread/INFO]: /vanish: Hide yourself from other players.
+[12:08:31] [Server thread/INFO]: /ver: Gets the version of this server including any plugins in use
+[12:08:31] [Server thread/INFO]: /version: Gets the version of this server including any plugins in use
+[12:08:31] [Server thread/INFO]: /viaversion: Shows ViaVersion Version and more.
+[12:08:31] [Server thread/INFO]: /warp: List all warps or warp to the specified location.
+[12:08:31] [Server thread/INFO]: /warpinfo: Finds location information for a specified warp.
+[12:08:31] [Server thread/INFO]: /waypoint: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /weather: Sets the weather.
+[12:08:31] [Server thread/INFO]: /whitelist: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /whois: Determine basic information about the specified player.
+[12:08:31] [Server thread/INFO]: /wild: Random Teleport
+[12:08:31] [Server thread/INFO]: /workbench: Opens up a workbench.
+[12:08:31] [Server thread/INFO]: /world: Switch between worlds.
+[12:08:31] [Server thread/INFO]: /worldborder: A Mojang provided command.
+[12:08:31] [Server thread/INFO]: /worth: Calculates the worth of items in hand or as specified.
